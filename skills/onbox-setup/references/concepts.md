@@ -28,7 +28,7 @@ What it holds:
 | Tool policy          | `policies/tools.md`         | The tool calls the Onbox agent may make alone, and the ones that wait for a person.             |
 | Communication policy | `policies/communication.md` | What a message to a customer must never do.                                                     |
 
-The difference in one line each: a **skill** is how to do something, a **memory** is something that is true or was learned, and a **policy** is a rule about what is allowed.
+Use the definitions in [section 7 of the setup skill](../SKILL.md#7-the-brain-build-what-it-does-and-what-to-show-while-it-runs) when you first tell the person what Onbox saved. A **policy** is a rule about what is allowed.
 
 The brain build reads the inbox history and writes skills and memories. Once the setup is complete, a change to the org brain is an **Onbox improvement** (a brain proposal): one an admin stated themselves applies at once, and any other waits for an admin to accept or decline it.
 

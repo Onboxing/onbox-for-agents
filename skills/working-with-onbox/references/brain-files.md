@@ -1,4 +1,4 @@
-# Knowledge entries, triggers and policies
+# Knowledge entries, tool guides, triggers and policies
 
 The brain checks every file on write: an unknown key or a wrong shape is refused with the path and the field. Read the error, fix that file, and write again.
 
@@ -41,6 +41,10 @@ The rules for each entry. The commit check refuses most breaks of them, but not 
 - `log:` starts with one `created` line: a real date, a one-word lowercase `source` (`git` for the repository, `kb` for a published help page, `team` for something the person told you), and a `ref` (the short sha, or the page's path).
 - The body has `# Title`, `## When this applies` (one sentence) and `## Answer` (opens with the outcome). Only `###` headings below that, and only inside `## Answer`.
 
+## Tool guides: `memory/reference_tool_<integration>-<account>.md`
+
+A tool guide says what one connected tool holds, whether it is the record of those facts or a report of them, and how to read it. Onbox writes it when the tool is connected. Its frontmatter `description` is the line every run of the organisation sees for that tool; its body is free text. It counts as a source only once its integration declares it: `update_integration` with `guide` set to its path (an owner or admin, the file already in the organisation brain); `null` clears it. `AGENTS.md` lists no sources.
+
 ## Triggers: `triggers/<slug>.md`
 
 A trigger starts work: when a message arrives that matches a condition, or on a schedule. It never stops or limits a reply; that is the communication policy. The file is frontmatter only, and the kebab-case slug is the file name.
@@ -52,6 +56,7 @@ Scope: a trigger for a shared inbox goes in the `org` brain, because a shared in
 ```markdown
 ---
 trigger: on_inbound
+description: Sends refund requests and charge disputes to the finance lead.
 condition: A customer asks for a refund or disputes a charge.
 actions:
   - type: assign
@@ -60,6 +65,7 @@ enabled: true
 ---
 ```
 
+- `description` (optional, every kind) says in one sentence what the trigger is for. It shows on the trigger's page, and Onbox reads it next to the condition.
 - `condition` says, in plain words, what the message is about. Onbox judges it from the message; no keywords.
 - `actions`, in order, each one of: `assign` (`to: agent` with optional `instructions` in plain words, `to: { person: <user id from list_members> }`, or `to: { described: "<who, in words>" }`; at most one per trigger), `tag` (`tag: <name>`), `archive`, `mark_read`.
 - One trigger per outcome: "repairs to me, invoices to Claire" is two triggers, each with its own condition. Never an if/else inside one.
@@ -87,17 +93,27 @@ enabled: true
 ```markdown
 ---
 trigger: on_webhook
-source: linear
-events: [Issue.update, Comment.create]
+endpoint: linear
+events:
+  Issue.update:
+    when:
+      - { path: updatedFrom.stateId }
+  Issue.remove: {}
+condition: The bug moved to another state or was removed. Ignore changes to labels, estimates, assignees and titles.
 resource: linear-issue
-resource_id: [data.issueId, data.id]
+resource_id: [data.identifier, data.id]
 actions:
   - When the bug is confirmed or fixed, tell the customer
 enabled: true
 ---
 ```
 
-`source` is a webhook endpoint's slug, `events` the event types it accepts, `resource` a resource definition's slug, and `resource_id` dot paths into the payload; the first path that resolves is the id of the resource a conversation waits on. Its actions are short phrases, as on a schedule. A missing endpoint or resource definition is accepted, and the trigger waits for it. Webhook events do not start runs yet: the file is stored and listed, and starts nothing until event dispatch ships.
+`endpoint` is a webhook endpoint's slug, `resource` a resource definition's slug, and `resource_id` dot paths into the payload; the first path that resolves is the id of the resource a conversation waits on. Its actions are short phrases, as on a schedule.
+
+`events` lists the event types it accepts, or maps each type to `when` filters that every event of that type must pass.
+A filter is `{ path }` (the path exists and is not null), `{ path, equals: value }` or `{ path, in: [values] }`, and the values are strings, numbers or booleans compared exactly.
+Take the event types and paths from the endpoint's recent deliveries, not from memory: Linear sends `Issue.remove`, not `Issue.delete`.
+The optional `condition` says in plain words which events matter and which to ignore. A missing endpoint or resource definition is accepted, and the trigger waits for it.
 
 Pause a trigger with `enabled: false`; delete the file to remove it.
 
@@ -108,17 +124,15 @@ Org scope only, and an owner or admin decides it. Every message Onbox sends is c
 ```markdown
 # Acme communication policy
 
-## Forbidden
-
-- The message quotes a price that is not on the public price list.
-- The message promises a delivery date.
+A message never quotes a price that is not on the public price list.
+A message never promises a delivery date.
 ```
 
-`## Forbidden` is the only section; one rule per bullet, starting with "The message", checkable from the message alone; no nested bullets, no other headings. Read the file first and edit a bullet that already covers the point.
+The file is free text, in the company's own words: Onbox reads it whole next to each message, so headings and bullets are only for people. Write each rule as what a message never does, checkable from the message alone, and say so in the rule when it is only for one inbox, one channel or customer conversations. Read the file first and edit a rule that already covers the point.
 
 ## Tool policy: `policies/tools.md`
 
-Org scope only. It says which tool calls Onbox may make alone (`## Allowed`), never (`## Forbidden`), or only under a condition (`## Required`), with `### <integration>` or `### <integration>__<tool>` to scope rules. Read it before you change it, and write a rule so it can be judged from one call alone: two careful readers who see only the call and the customer must give the same answer.
+Org scope only. It says which tool calls Onbox may make alone, which it never makes whoever asks, and what must hold before a call. It is free text: Onbox reads it whole next to each call it checks, so each rule says in its own words what it does, which tool or integration it is about, and, when it matters, whether it is for customer conversations or the team's own work; headings and bullets are only for people. Read it before you change it, and write a rule so it can be judged from one call alone: two careful readers who see only the call and the customer must give the same answer.
 
 - Each condition is a fact the call or the customer's record shows, not a judgement: "members with no unpaid invoice", not "members in good standing".
 - Each amount names its currency; when the company bills in several, give a cap per currency or say what happens in the others.

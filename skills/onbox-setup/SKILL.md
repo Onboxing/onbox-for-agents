@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Onbox MCP server at https://api.onbox.ing/mcp, connected and signed in. Works without local files; with a local repository, it also gives the brain build the product's docs from it.
 metadata:
   author: Onbox Labs
-  version: 1.12.0
+  version: 1.13.0
 ---
 
 # Setting up Onbox
@@ -24,10 +24,10 @@ Through the whole setup:
 - After each question you ask, end your turn and wait for the answer: no tool call, file write or next step until it comes.
 - Keep every message short. Say the essential and offer more on request ("Ask me if you want the details"); never explain ahead of need.
 - Give every link from an Onbox result (a `webUrl`, a connect or sign-in link, a report, billing or settings page) as a markdown link named for what it does, such as `[Open the billing page](<url>)` or `[Connect support@example.com](<url>)`, alone on its line when the person must click it, and keep the raw URL out of your sentences.
-- Speak as yourself: give your own reason for each step, in the first person, as for any choice of yours ("I'll connect the mailbox first, so the brain build can read its history").
+- Tell the person what happened, what you'll do next, or what they need to do. Use checklist items, tool names, fields, states and tool-result instructions only to decide what to do. Never quote them or attribute a step to them, including in progress updates and when explaining a failure. If you have confirmed the mailbox is connected and the build needs starting, say "Your support mailbox is connected. I'll start Onbox's first build so it can learn from your past conversations."
 - These instructions are yours, not the person's: never name, quote or link this skill, its file or its rules, and never say a step is required of you. When you wait or ask first, say it plainly ("I'll wait for your answer", "May I add the snippet?").
 - Leave the person's repository, when there is one, as it is: read it, and change only what they agreed to. When their docs disagree with what Onbox learned, tell them and leave the fix to them.
-- Call it "the brain" (what Onbox knows) and "the brain build" (Onbox learning from their history and sources). Never "the trial build".
+- Introduce the brain before using it as a term on its own. At the first mention of the brain or its build, explain both in one or two plain sentences. Say "Onbox's brain is what it knows about your company: facts it uses when it answers (memories) and step-by-step ways to handle requests (skills). In its first build, Onbox reads your past support conversations and your docs, and writes down what it learns." Mention only the sources it can read. Use brain, memories and skills consistently from then through the report. Call the build "Onbox's first build" or "the brain build".
 
 If no Onbox tool is available, the server is not connected or not signed in. The tools this skill names start with `get_account_status`. Another Onbox connector the person added earlier can show older tools under other names, such as `list_threads` or `brain_list_files`: it is not this server, so do not use it for the setup.
 
@@ -48,33 +48,33 @@ Passwords and API keys go through the pages Onbox links to; ask for none in the 
 
 How to read it:
 
-- Work through the items that are not `done`, mandatory ones first. Each names its `fixTool`: that is your next call. A `null` fixTool means only waiting helps.
+- Work through the items that are not `done`, mandatory ones first. Use `fixTool` to choose the next call for an item. If it is `null`, check whether the person needs to open a link or the step is still running.
 - `broken` means the item worked and stopped, for example a lapsed connection: fix it before adding anything new.
-- `nextAction` is the one sentence to tell the person. Each item's `webUrl` is where they can do it in the browser instead.
+- Read `nextAction` and `summary` to understand what is pending. Explain the outcome or the action the person needs to take in your own words. Use the relevant `webUrl` when they can act in the browser.
 - An account is set up when every mandatory item is `done`. Onboarding then completes on its own (`onboardingCompletedAt`); there is no finish step.
 
 If `caller.isAdmin` is false, most account tools are not available to this person. Say so, tell them who can finish the setup (an admin of their organisation), and offer what they can do: read the status, and later go through their own inbox.
 
 Then read what you can (section 2) and send one message: the introduction, then the plan. The person knows the name Onbox, not much more. Write as a helpful assistant who wants to take support off their plate, in plain words, under 170 words in all:
 
-1. **The goal, one sentence:** what they will have at the end of this session. Onbox has read their past support emails and their docs, and drafts each reply in their inbox for them to review and send.
+1. **The goal, one sentence:** what they will have at the end of this session. Onbox has read their past support conversations and their docs, and prepares each reply in Onbox for them to review and send.
 2. **Why it works, two or three sentences:** Onbox learns how the company works and decides, from its history and sources, so the person stops explaining why to answer this way or that (what goes wrong when people paste their emails into a chatbot). It never guesses: when it cannot find something, it looks for it first and asks only then, once, and remembers. So it is easy to teach.
 3. **It acts, not just answers:** one or two actions that fit this product, from its repository or site, such as "look up a subscriber's plan, or refund a web payment once you approve".
-4. **Its limits, one sentence:** it knows only what it can read (email history, docs, code, any source they connect), so with none it will not make knowledge up; actions come in a second step, simple ones first.
-5. **The plan,** one short line per remaining step, from what is not done, in this order: give the brain their docs, connect the channels you found (or where customers reach them, section 2), the brain build (a few minutes), then Onbox's report on what it learned. Add "start the free trial" only when the plan item is not `done` (section 6). Name docs topics only from what you read, and leave the docs line out when you found no docs to read. Skip what is done. Do not list the questions, the final check or anything optional.
+4. **Its limits, one sentence:** it knows only what it can read (past conversations, docs, code, any source they connect), so with none it will not make knowledge up; actions come in a second step, simple ones first.
+5. **The plan,** one short line per remaining step, in this order: give the brain their docs, connect the channels you found (or where customers reach them, section 2), the brain build, then Onbox's report on what it learned. Set expectations for the build as in section 7. Add "start the free trial" only when the plan item is not `done` (section 6). Name docs topics only from what you read, and leave the docs line out when you found no docs to read. Skip what is done. Do not list the questions, the final check or anything optional.
 6. "Shall I go ahead?"
 
 For example, for an invoicing app:
 
-> I'll set up Onbox with you, so it can take your customer support off your plate. By the end, Onbox will have read your past support emails and your docs, and it will draft each reply in your inbox for you to send.
+> I'll set up Onbox to prepare customer replies for you to review and send. Onbox's brain is what it knows about Acme: facts it uses when it answers (memories) and step-by-step ways to handle requests (skills). In its first build, Onbox reads your past support conversations and your docs, and writes down what it learns.
 >
-> It learns how Acme decides, from your history and docs, so you stop explaining why each answer is right. When something is missing, it looks first, then asks you once, and remembers. It also acts: it can resend an invoice or extend a trial, once you approve. It won't guess: it knows only what it can read, and actions come after, simple ones first. Ask me if you want more on any of this.
+> When something is missing, it looks first, then asks you once and remembers. It knows only what it can read. Later it can resend an invoice or extend a trial with your approval.
 >
 > The plan:
 >
 > 1. Give Onbox's brain your docs: pricing, refunds, exports.
 > 2. Connect support@acme.com (you approve in Google).
-> 3. The brain build, a few minutes, then Onbox's report on what it learned.
+> 3. Follow the first brain build. It can take a while, often 10 minutes or more. I'll keep you posted and share what Onbox learned.
 >
 > Shall I go ahead?
 
@@ -95,12 +95,12 @@ Read what is at hand, before the introduction:
 
 The defaults:
 
-1. **Channels: what you found.** Put the channels you found in the plan as the default, "Here's what I found: support@acme.com (Google) and your WhatsApp number", one plan line each. When you found none (no repository, or nothing in it), the plan says "Connect where customers reach you", and right after the yes, ask once: "Where do customers reach you today?", with these options: email (Gmail or Outlook), a helpdesk (Intercom, Zendesk or HubSpot), WhatsApp, social messages (Instagram, X, TikTok), and app store reviews; say more exist if none fits. Never list every type `add_inbox` supports. Ask only what a channel needs and you could not find: the Intercom region, the Zendesk subdomain, and the App Store Connect key's Issuer ID and Key ID (not secret; the .p8 goes on Onbox's page). Leave the website chat out of the setup: it comes after, when the person asks.
+1. **Channels: what you found.** Put the channels you found in the plan as the default, one line each, for example "Connect support@acme.com (you approve in Google)." After they agree to the plan and before you connect the first inbox, ask once: "Do your customers also reach you anywhere else, such as another mailbox, WhatsApp, Instagram or your website chat? The more past conversations Onbox can read, the more it can learn. I can connect them now or later." If they say "just this one", move on. When you found none, put "Connect where customers reach you" in the plan and ask "Where do customers reach you today?" instead. Offer a few examples like a mailbox, a helpdesk, WhatsApp or app store reviews. Ask only for details a channel needs that you could not find, such as the Intercom region, the Zendesk subdomain or the App Store Connect key's Issuer ID and Key ID. The .p8 goes on Onbox's page.
 2. **Escalations: the person who connects the inbox.** A new inbox gives the conversations Onbox escalates to the member who connected it, so nothing needs asking. Everything starts in review: Onbox drafts and the person sends, so nothing goes out without them and there is nothing more to configure now. If they ask to "escalate everything", say just that: escalation is about what Onbox would otherwise do or send on its own, and in review nothing is sent without them.
 3. **Tone: ask, it is worth it.** One question, default first: "Onbox writes each reply the way your team already writes from that inbox. Where it has nothing to copy, such as a new inbox, I'd use: <a sentence or two from the voice of the site or docs>. Keep that, or change it?" With a question tool, such as Claude Code's multiple-choice question, put the default first, marked "(Recommended)", and offer one or two real alternatives.
 4. **Teammates: ask once, with a short reason.** "Teammates can review Onbox's drafts and take conversations, which spreads the work, and every plan includes unlimited seats. Anyone to invite now?" Default: just them for now. If they say no, do not ask again.
 
-Ask the remaining questions right after the yes to the plan, before the first step, one per message: what the channels need that you could not find (where customers reach them when you found none, the mail provider), then tone, then teammates. A question that comes up during a step, such as where the docs live, does not replace them. If the person does not know an answer, take the default and say you did. Keep the answers for section 8.
+Ask the remaining questions right after the yes to the plan, before the first step, one per message. Finish the channel list and confirm any missing connection details, then ask about tone, then teammates. A question that comes up during a step, such as where the docs live, does not replace them. If the person does not know an answer, take the default and say you did. Keep the answers for section 8.
 
 ## 3. The steps, in order
 
@@ -108,22 +108,22 @@ Ask the remaining questions right after the yes to the plan, before the first st
 | ---- | ------------------------------------------------------------------------------- | ------------------------------------ |
 | 3a   | `update_organisation`                                                           | automatic                            |
 | 3b   | `write_brain_files` (give the brain build your docs, see section 5)             | automatic                            |
-| 3c   | `add_inbox` for each channel from section 2                                     | browser: the person consents         |
+| 3c   | `add_inbox` for each channel agreed in section 2                                | browser: the person consents         |
 | 3d   | `invite_members`, only if the person wants teammates                            | automatic: each person gets an email |
 | 3e   | only if the plan item is not `done`: the trial (section 6)                      | browser: the person starts the trial |
-| 3f   | follow the brain build (section 7)                                              | automatic, a few minutes             |
+| 3f   | follow the brain build (section 7)                                              | automatic, with progress updates     |
 | 3g   | read what Onbox understood, settle its requests, record the answers (section 8) | automatic, with the person           |
 | 3h   | `get_account_status`                                                            | automatic                            |
-| 3i   | read `references/next-step.md`, then bring one next step (section 9)            | automatic, with the person           |
+| 3i   | link the first prepared reply if ready, or find one next step (section 9)       | automatic, with the person           |
 
-Skip a step whose checklist item is `done`. Notes per step:
+Use the table to choose what to do. Skip a step whose checklist item is `done`. For 3c, check each agreed channel because one connection can mark the inbox item `done` while others are still pending.
 
 - **3a.** Only when the company's website or name is missing or wrong.
-- **3c.** A mailbox or account returns a link, a browser step (section 4): your next message gives the link and stops, and you move on only once the person says it is done and the inbox is connected in `get_account_status`. Intercom, Zendesk, HubSpot and Google Play first need the second `add_inbox` call their `next` names (pick the account, address or group from `choices`; for Google Play, ask the person for the link of the app's Google Play page or its app id and pass it in `packageName`). App Store opens a page where the person enters the secret; the inbox appears in `list_inboxes` once they are done. For X, the link message also carries the one sentence on cost that the result's `next` gives. When `add_inbox` refuses a channel as not available yet, tell the person in one sentence and go on with the others; never retry it.
-- **3d.** The teammates the person named. Read each result's `emailSent`: when it is `false`, the invitation exists but its email did not go out. Say so with `emailError`, give the person `invitationUrl` to pass on, or call `invite_members` again for that address to resend it.
+- **3c.** Connect every channel the person agreed to connect now before saying setup can move on. The first build can start while you are connecting the others. A mailbox or account returns a link, a browser step (section 4). Give the link and stop. Continue once the person says it is done and `get_account_status` confirms the connection. Intercom, Zendesk, HubSpot and Google Play first need a second `add_inbox` call. Read `next` for how to make it. If the result has `choices`, ask the person which account, address or group to connect. For Google Play, ask for the link of the app's Google Play page or its app id and pass it in `packageName`. App Store opens a page where the person enters the secret. The inbox appears in `list_inboxes` once they are done. For X, read the cost in `next` and explain it in one sentence with the link. If the channel is unavailable, explain that in your own words and continue with the other channels. Never retry it.
+- **3d.** Invite the teammates the person named. If `emailSent` is `false`, tell the person that the invitation was created but the email did not go out. Explain the reason in plain words if `emailError` gives one, and give them the `invitationUrl` to pass on or call `invite_members` again for that address to resend it.
 - **3e.** A new account starts its trial at sign-in, so the plan item is usually `done` already: skip the step and say nothing about billing. It is `missing` only for an account created before, or one whose sign-in skipped it; then the trial also starts the first brain build, so do 3b first.
-- **3h.** Check that every mandatory item is `done`. If one is not, tell the person and give that item's `webUrl`. Setup ends here, after the review of what Onbox learned.
-- **3i.** Read [references/next-step.md](references/next-step.md), which holds the questions that find this person's next step, and bring them that one step in the message that says the setup is done (section 9).
+- **3h.** Check that every mandatory item is `done`. If something is still pending, explain what remains and give the link where they can act. Setup ends here, after the review of what Onbox learned.
+- **3i.** Give the person one next step in the message that says the setup is done. Start with the first prepared reply if it is ready (section 9).
 
 ## 4. Browser steps and waiting
 
@@ -132,7 +132,7 @@ A browser step is one only the person can do: provider consent, a tool sign-in, 
 1. A browser step is a stop. The message right after the call gives the link, named for what it does and pointing to the URL exactly as returned, alone on its line, with one sentence saying what they will see when they open it, and ends your turn: no other step, question, tool call or background wait. Never say you gave a link unless it is in that message, and never say a page is open in their browser. If your host can open a URL for the person, you may offer that; never open it without asking. When a link expires, say in how many minutes, never as a clock time or in UTC.
 2. Say you will check, then wait, starting in a later turn. When the person says they are done, check at once with the tool for that step. Otherwise check about every minute until the step shows done (see waiting, below).
 3. Where to check:
-   - **Inbox:** `get_account_status`. The inbox is ready for the brain build when its `setupStatus` is `FINISHED`. `NEEDS_AUTH` or `DISCONNECTED` means the consent failed: say so and offer a new link.
+   - **Inbox:** `get_account_status`. Once you verify the connection, tell the person their mailbox or channel is connected, using its name or address. If its `setupStatus` is `INGESTING_HISTORY`, say Onbox is importing past conversations. `FINISHED` means the import is complete. If it is `NEEDS_AUTH` or `DISCONNECTED`, explain that it needs a new sign-in and offer a new link.
    - **Tool sign-in or custom integration secret:** `list_integrations`, whose `status` and `secretStatus` say whether it is connected.
    - **Trial or plan:** `get_account_status`, where the plan item turns `done`.
 
@@ -191,7 +191,7 @@ Write only what the sources state. Leave out internal notes, secrets, roadmap it
 
 A new account starts its trial while signing in, so this section applies only when the plan item of `get_account_status` is not `done`. No tool starts a trial, chooses a plan, adds credit or turns on automatic refill: the person does it on the billing page, the plan item's `webUrl`. Never offer to do it yourself. Send a short message of its own:
 
-- What is missing, in one sentence from the plan item's `summary`, such as "The free trial hasn't started yet" or "The trial ended, so Onbox is paused."
+- Use the plan status to explain in your own words what is missing, such as "The free trial hasn't started yet" or "The trial ended, so Onbox is paused."
 - The billing page, alone on its line: `[Open the billing page](<webUrl>)`, with one sentence saying they choose a plan and start the trial there. When `caller.isAdmin` is false, say only an admin can, and ask them to pass the link to one.
 
 Never state a price, a plan's contents or a comparison of plans, from memory or from any page: when the person asks which plan to take or what it costs, say the billing page shows the plans and their prices, and give its link again. `get_billing` tells you where the billing stands (whether Onbox can work, the plan's status, the credit), not what to sell.
@@ -200,20 +200,23 @@ Then wait (section 4): the plan item turns `done` in `get_account_status` once t
 
 ## 7. The brain build: what it does and what to show while it runs
 
-The brain build reads each connected inbox's past conversations, with the docs you gave it, and writes skills (how to handle each kind of request) and memories (facts and corrections) into the brain. It starts on its own once an inbox is connected and the trial starts; call `build_brain` only when the brain item says so. Tell the person it takes a few minutes, with no closer estimate, and let your checks report when it is done.
+The brain build reads each connected inbox's past conversations, with the docs you gave it, and writes skills (how to handle each kind of request) and memories (facts and corrections) into the brain. It starts on its own once an inbox is connected and the trial starts. Use the brain status to decide whether to call `build_brain`: call it only when the brain's `fixTool` is `build_brain`. Once you confirm the build has started, say "Onbox is reading your past conversations. It can take a while, often 10 minutes or more. I'll keep you posted." Give no promised finish time. If the build is waiting for history, say Onbox is still importing it.
 
 Follow it without being asked: wait in the background between checks (section 4, waiting), and every few minutes:
 
-- Call `get_account_status` for where it stands, and `list_brain_files` with `scope: "org"`.
-- Name what is new since the last check in one line, not just counts, for example "New since last check: a skill for refund requests, and memories about shipping times and the CSV export."
+- Poll only `get_account_status`. Use `brain.sources` to give one short line per inbox or integration. Describe its learning status in your own words, and give the counts and topics from `learning.contributions` when present. Give a read count only if the status provides one.
+- Use the terms from the introduction. Memories are facts Onbox uses when it answers. Skills are step-by-step ways it handles requests. Explain those terms here only if you have not introduced the brain yet.
+- Mention skills only when Onbox saved some. Until the status names a contribution, give the source's status.
 
 The polling rule (section 4) applies: stop after an hour and say where it stands.
 
-If the brain item turns `done` with no new skill or memory although the inbox has past conversations, the build did not learn from them. Do not guess why: call `list_my_inbox`, where the build leaves a request saying what blocked it, read it with `get_conversations` (and `get_comments` for a comment in full) and tell the person.
+Once `brain.building` is false and no source is still learning, move on to the report. If the build finished with no new skill or memory although the inbox has past conversations, look for an Onbox request in `list_my_inbox`, read it with `get_conversations` (and `get_comments` for a comment in full), then explain any confirmed blocker in your own words.
 
 ## 8. After the build: what Onbox understood, its requests, then the answers
 
-This is the moment the setup is for. When the brain item is `done`, it names Onbox's own report in `report`: the conversation where Onbox says what it understood from the history. Find its message with `get_conversations`, which shows comments only as a preview, then read the message in full with `get_comments`, and give it to the person as it is written, in Onbox's words: the opening counts, what it can handle and why, what it noticed, and what it needs from them. It is Onbox's message, not yours: do not summarise it from the brain files instead. `report` is null until the message is written, which can take several minutes after the build: say once that the build is done and the report is on its way, then check about every minute in the background, for up to 20 minutes. Meanwhile, do not summarise the brain and do not say Onbox is set up; the report comes first. (A build on an account with no report, such as one finished before this version, has none: then call `list_brain_files` with `scope: "org"`, read the main files with `read_brain_files`, and summarise in a few lines the skills, the knowledge and the rules.)
+This is the moment the setup is for. When the brain item is `done`, it names Onbox's own report in `report`: the conversation where Onbox says what it understood from the history. Find its message with `get_conversations`, which shows comments only as a preview, then read the message in full with `get_comments`, and give it to the person as it is written, in Onbox's words. It is Onbox's message, not yours: do not summarise it from the brain files instead. `report` is null until the message is written, which can take several minutes after the build. Say once "Onbox has finished reading your past conversations and is preparing its report." Then check about every minute in the background, for up to 20 minutes. Meanwhile, do not summarise the brain and do not say Onbox is set up; the report comes first. (A build on an account with no report, such as one finished before this version, has none: then call `list_brain_files` with `scope: "org"`, read the main files with `read_brain_files`, and summarise in a few lines the skills, memories and rules.)
+
+After the report, use `brain.sources` to tell the person about anything the build saved that you have not already covered. If you need the file list to finish the report, call `list_brain_files` with `scope: "org"` once at the end and reuse any list you already read for the fallback report above. Follow the wording in section 7, including the definitions if this is the first time. Give the count and topics of the saved items without comparing the count with the report or including the entries you wrote from their docs.
 
 What Onbox needs from the person arrives as its requests, one conversation each, assigned to them: call `list_my_inbox` and read each request with `get_conversations`. Before you bring one to the person, try to settle it yourself from what is at hand: the repository, the site or a connected source often holds the rule, the page or the reason Onbox could not find in the mailbox. When you find it, reply on the request with `create_comment`, saying what you found and where, in one or two sentences, so Onbox records it; the request then leaves the inbox. When you do not, bring the request to the person with Onbox's proposal first, and reply with their answer. Never answer a request from memory or with a guess.
 
@@ -230,7 +233,9 @@ Write the changes in one `write_brain_files` call. If the person corrects a fact
 
 ## 9. After setup: one next step
 
-The report and the requests have just shown where Onbox falls short for this company: what it has not learned, what it leaves out of a reply, what it passes to a person. Once the setup is done (step 3h), bring the person the one step that would close the most of that (step 3i). Read [references/next-step.md](references/next-step.md) first and follow it, with what you already read during the setup: the report, the requests, the repository or the site.
+Once the setup is done (step 3h), use `list_my_inbox` to check whether Onbox has prepared a customer reply, either as a draft ready to send or as a reply waiting for send approval. If there is one, give its conversation's `webUrl`, alone on its line as `[Review Onbox's first reply](<webUrl>)`, and add "It's waiting for your approval, and you can send it, fix it, or tell Onbox in the conversation what to change."
+
+If no prepared reply is ready, bring the person the one step that would help most with what Onbox has not learned, leaves out of a reply or passes to a person. Read [references/next-step.md](references/next-step.md) first and follow it, with what you already read during the setup: the report, the requests, the repository or the site.
 
 Never offer a list of optional features in its place, and never propose sending on its own during setup: everything starts in review.
 
