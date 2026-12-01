@@ -3,6 +3,8 @@
 An inbound webhook endpoint is a URL that an outside system, such as Linear, GitHub or the organisation's own tool, posts events to.
 Onbox verifies each delivery with the endpoint's signing secret and logs it.
 An enabled `on_webhook` trigger that takes the event wakes the conversations that hold the record it is about.
+A conversation holds a record once Onbox pins it there, which it does when the conversation waits on that record.
+When the wait has a known date instead, Onbox snoozes the conversation with a note and follows up when the snooze ends.
 
 Only an admin manages endpoints, in Settings, Webhooks, with the webhook endpoint tools, or with the `onbox webhook-endpoints` commands.
 A member is refused.

@@ -2,7 +2,7 @@
 
 Onbox answers a conversation when it holds what the answer needs, or can reach the place that holds it. So the next step for this company comes from where Onbox fell short, never from what it could do. Read that first:
 
-- its report on the first build (`get_account_status` names the conversation, `get_comments` reads it): what it has not learned, what it leaves out of a reply, what it passes to a person;
+- the first build's source results in `get_account_status`: what each source taught Onbox, and what it could not learn;
 - its requests and escalations in `list_my_inbox`, each with the comment where Onbox says why;
 - the lines its knowledge marks as not known (`list_brain_files`, `read_brain_files`).
 

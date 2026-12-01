@@ -4,7 +4,7 @@ Use these words with the person, the same way every time.
 
 ## The people around a conversation
 
-- **The Onbox agent**: the organisation's agent, called Onbox unless an admin renamed it. It answers customers.
+- **The Onbox agent**: the organisation's agent, called Onbox unless an admin renamed it. It answers customers. The emails it sends, and its drafts a teammate sends unchanged, are signed with its name and "AI assistant" in the customer's language; this cannot be turned off.
 - **The customer**: the outside person on the conversation, such as the sender of an email or a website visitor. Say "customer", not "sender" or "contact".
 - **A teammate**: a member of the organisation.
 - **The inbox**: where conversations arrive. A **shared inbox** is the team's (the support inbox); a **private inbox** is one person's mailbox.
