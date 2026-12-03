@@ -6,7 +6,7 @@ Onbox answers a conversation when it holds what the answer needs, or can reach t
 - its requests and escalations in `list_my_inbox`, each with the comment where Onbox says why;
 - the lines its knowledge marks as not known (`list_brain_files`, `read_brain_files`).
 
-Then ask yourself four questions, and bring the person one step.
+At the end of setup, if every source taught Onbox what it needed, no request or escalation is waiting on the person, and Onbox marks nothing as not known, stop after what Onbox learned and the link to its first prepared reply. Otherwise, ask yourself the four questions below.
 
 ## 1. What was missing each time?
 
@@ -41,7 +41,7 @@ Compare with what the person said they want handled. A kind Onbox never gets, or
 
 ## One step
 
-Bring one proposal, or one question: the one that touches the most conversations, an inbox where Onbox takes nothing first. Say it in two or three sentences, with the evidence, and end your turn.
+At the end of setup, bring at most one proposal or one question. When you bring a step, choose the one that touches the most conversations, an inbox where Onbox takes nothing first. Say it in two or three sentences, with the evidence, and end your turn.
 
 - Never list what Onbox can do or the tools it can connect. A numbered list of things Onbox could do is a list, even when it ends on one question.
 - Never propose from the kind of business alone.

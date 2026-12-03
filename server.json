@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ing.onbox/onbox",
+  "title": "Onbox",
+  "description": "An always-on customer support agent that you set up and run from your own agent.",
+  "websiteUrl": "https://www.onbox.ing",
+  "repository": {
+    "url": "https://github.com/Onboxing/onbox-for-agents",
+    "source": "github"
+  },
+  "version": "1.14.1",
+  "icons": [
+    {
+      "src": "https://www.onbox.ing/favicon/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.onbox.ing/mcp"
+    }
+  ]
+}

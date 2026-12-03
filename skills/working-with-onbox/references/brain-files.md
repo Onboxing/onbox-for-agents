@@ -4,14 +4,14 @@ The brain checks every file on write: an unknown key or a wrong shape is refused
 
 ## Knowledge entries: `memory/kb_<slug>.md`
 
-One entry per thing the company tells customers: a feature and how to use it, a limit, a policy, a price stated on the public site. Before adding one, read the entries on that topic and correct the one that covers it.
+One entry per thing the company tells customers: a feature and how to use it, a limit, a policy, a price stated on the public site. Before adding one, read the entries on that topic and correct the one that covers it. When you change an entry, keep every word already there, add what is new where it reads naturally, add the citation for any new place, and append one `log:` line; move `status:` when that line moves it.
 
 Write with `write_brain_files`, `scope: "org"`, all entries in one call, at `memory/kb_<slug>.md`. Write only what the sources state, never internal notes, secrets or roadmap items. Each entry:
 
 ```markdown
 ---
 name: export-to-csv
-description: How do I export my data to CSV?
+description: Getting data out of the app as a spreadsheet, for a report, a backup or another tool. Covers exporting reports and contacts to CSV, where the export is, and how the file arrives.
 memory_type: kb
 kind: how-to
 status: current
@@ -33,13 +33,15 @@ A customer asks how to get their data out as a spreadsheet.
 Customers export from Reports, then Export, then CSV; the file arrives by email within a few minutes.
 ```
 
-The rules for each entry. The commit check refuses most breaks of them, but not a missing source, so check that one yourself:
+The rules for each entry. The brain refuses a write with a wrong `kind`, `status` or `log` line. Nothing checks the description, the sources or the body, so check those yourself:
 
-- `description` names the customer question the entry answers, as a customer would ask it: "Can I get a refund, and how?", not "Refund eligibility.".
-- `kind` is one of `bug`, `issue`, `limitation`, `how-to`, `procedure`, `policy`. `status` is `current` for everything except a `bug` or `issue`, which is `open` until fixed.
-- `sources:` is never empty: list a `citations:` entry a reader can follow on its own. A link into code pins a commit sha, never a branch: build it from the owner, the repository, the sha (`git rev-parse HEAD`) and the path. A branch link such as `/blob/main/` is refused. A public page URL is fine as it is.
-- `log:` starts with one `created` line: a real date, a one-word lowercase `source` (`git` for the repository, `kb` for a published help page, `team` for something the person told you), and a `ref` (the short sha, or the page's path).
-- The body has `# Title`, `## When this applies` (one sentence) and `## Answer` (opens with the outcome). Only `###` headings below that, and only inside `## Answer`.
+- `description` is one line, about 300 characters: first the situations the entry covers, in the customer's words, then a few concrete examples. Onbox picks an entry from its description, so a situation the description leaves out is one it never opens the entry for. When you widen what an entry covers, widen its description.
+- `kind` is one of `bug`, `issue`, `limitation`, `how-to`, `procedure`, `policy`. A `bug` is something wrong a release can fix; an `issue` is a problem no release can settle.
+- `status` is exactly one of: `open` or `fixed in <version>` / `fixed on <YYYY-MM-DD>` for a `bug` or an `issue`; `current` or `shipped in <version>` / `shipped on <YYYY-MM-DD>` for every other kind. Use `in` with a real version and `on` with a real date; when you cannot name either, keep `open` or `current`.
+- `sources:` is never empty: list a `citations:` entry a reader can follow on its own. A link into code pins a commit sha, never a branch such as `/blob/main/`: build it from the owner, the repository, the sha (`git rev-parse HEAD`) and the path. A web page is its URL followed by ` (read <YYYY-MM-DD>)`.
+- `log:` starts with one `created` line: a real date, a one-word lowercase `source` (`git` for the repository, `kb` for a published help page, `team` for something the person told you), and a `ref` (the short sha, or the page's path). Every later change appends one line, with `event` `confirmed`, `status`, `fact` or `flag`; never rewrite earlier lines.
+- `related:` is optional: the bare names of neighbouring entries that exist. Never cite another brain file under `sources:`.
+- The body has `# Title`, `## When this applies` (one sentence) and `## Answer` (opens with the outcome and its condition). Only `###` headings below that, and only inside `## Answer`. An entry a person wrote in another shape keeps it.
 
 ## Tool guides: `memory/reference_tool_<integration>-<account>.md`
 

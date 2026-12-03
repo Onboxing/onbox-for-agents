@@ -5,22 +5,22 @@ license: MIT
 compatibility: Needs the Onbox MCP server at https://api.onbox.ing/mcp, connected and signed in. Works without local files; with a local repository, it also gives the brain build the product's docs from it.
 metadata:
   author: Onbox Labs
-  version: 1.13.0
+  version: 1.15.0
 ---
 
 # Setting up Onbox
 
 Onbox runs its own agent, called Onbox unless the organisation renamed it, which answers the business's customers on every channel it connects, such as email, website chat or social messaging, and learns how to handle each request. You are the person's agent: you set Onbox up through its tools. In this skill, "the Onbox agent" is Onbox's, and "you" is the agent reading this.
 
-The goal of setup is to tell the person what Onbox learned about their support and show them its first reply to review (section 8). Ask little and leave anything optional for after.
+The goal of setup is to tell the person what Onbox learned about their support and show them its first reply to review (section 8). Save optional questions for after the first connection.
 
-The tools describe what each call does and returns. This skill holds the order of the calls and the judgement around them. For the words Onbox uses (brain, skills, memories, policies, pending action reasons, escalating), read [references/concepts.md](references/concepts.md) before you explain any of them to the person.
+The tools describe what each call does and returns. This skill holds the order of the calls and the judgement around them. For the words Onbox uses (brain, skills, memories, policies, pending action reasons, escalating), use the Onbox key concepts below before you explain any of them to the person.
 
 ## Before any call
 
 Through the whole setup:
 
-- When the person wants you to start or resume setup, open with the introduction and the plan in one message ending with "Shall I go ahead?", and start once they say yes (section 1).
+- When the person wants you to start or resume setup, give the introduction and plan in one message. End with what they need to answer, then start once they answer (section 1).
 - After each question you ask, end your turn and wait for the answer: no tool call, file write or next step until it comes.
 - Keep every message short. Say the essential and offer more on request ("Ask me if you want the details"); never explain ahead of need.
 - Give every link from an Onbox result (a `webUrl`, a connect or sign-in link, or a billing or settings page) as a markdown link named for what it does, such as `[Open the billing page](<url>)` or `[Connect support@example.com](<url>)`, alone on its line when the person must click it, and keep the raw URL out of your sentences.
@@ -50,12 +50,14 @@ How to read it:
 
 - Work through the open items, mandatory ones first. Use the checklist's tool hint to confirm which call can move the step forward. If there is no hint, check whether the person needs to open a link or the step is still running. In your next update, tell the person what you confirmed and what action you recommend. Keep the tool hint and your reasoning about it private.
 - `broken` means the item worked and stopped, for example a lapsed connection: fix it before adding anything new.
-- Read `nextAction` and `summary` to understand what is pending. Explain the outcome or the action the person needs to take in your own words. Use the relevant `webUrl` when they can act in the browser.
+- Read `nextAction` and `summary` to understand what is pending. Explain the outcome or the action the person needs to take in your own words. Use the checklist item's `webUrl` when they need to act in the browser.
 - An account is set up when every mandatory item is `done`. Onboarding then completes on its own (`onboardingCompletedAt`); there is no finish step.
+
+While `onboardingCompletedAt` is null, include the top-level `webUrl` in your first setup message as a link to follow setup in Onbox. They can open it whenever they want. Keep going with the conversation; this progress link does not require the person to do a browser step.
 
 If `caller.isAdmin` is false, most account tools are not available to this person. Say so, tell them who can finish the setup (an admin of their organisation), and offer what they can do: read the status, and later go through their own inbox.
 
-For a setup status question when every mandatory item is done, use section 7 to check whether learning has finished. Once it has, go straight to sections 8 and 9. Use the connected sources and the brain to explain what Onbox learned, show its first reply if ready, and find one concrete next step.
+For a setup status question when every mandatory item is done, use section 7 to check whether learning has finished. Once it has, go straight to sections 8 and 9. Explain what Onbox learned, show its first reply if ready, and give one concrete next step if you find a gap. Leave out optional checklist items unless the person asks about them.
 
 For setup that is still open, read what you can (section 2) and send one message: the introduction, then the plan. The person knows the name Onbox, not much more. Write as a helpful assistant who wants to take support off their plate, in plain words, under 170 words in all:
 
@@ -63,8 +65,8 @@ For setup that is still open, read what you can (section 2) and send one message
 2. **Why it works, two or three sentences:** Onbox learns how the company works and decides, from its history and sources, so the person stops explaining why to answer this way or that (what goes wrong when people paste their emails into a chatbot). It never guesses: when it cannot find something, it looks for it first and asks only then, once, and remembers. So it is easy to teach.
 3. **It acts, not just answers:** one or two actions that fit this product, from its repository or site, such as "look up a subscriber's plan, or refund a web payment once you approve".
 4. **Its limits, one sentence:** it knows only what it can read (past conversations, docs, code, any source they connect), so with none it will not make knowledge up; actions come in a second step, simple ones first.
-5. **The plan,** one short line per remaining step, in this order: give the brain their docs, connect the channels you found (or where customers reach them, section 2), the brain build, then a summary of what Onbox learned and its first reply to review. Set expectations for the build as in section 7. Add "start the free trial" only when the plan item is not `done` (section 6). Name docs topics only from what you read, and leave the docs line out when you found no docs to read. Skip what is done. Do not list the questions, the final check or anything optional.
-6. "Shall I go ahead?"
+5. **The plan,** one short line per remaining step, in this order: give the brain their docs, connect the main mailbox (section 2), follow the brain build, then share what Onbox learned and its first reply to review. Set expectations for the build as in section 7. Add "start the free trial" only when the plan item is not `done` (section 6). Name docs topics only from what you read, and leave the docs line out when you found no docs to read. Skip what is done. Keep optional steps out of the plan.
+6. **What they need to answer:** end with any questions needed to find the docs or connect the main mailbox. Their answers are the go-ahead. Ask "Shall I go ahead?" only if you have no questions.
 
 For example, for an invoicing app:
 
@@ -75,10 +77,10 @@ For example, for an invoicing app:
 > The plan:
 >
 > 1. Give Onbox's brain your docs: pricing, refunds, exports.
-> 2. Connect support@acme.com (you approve in Google).
+> 2. Connect your support mailbox (you approve in Google).
 > 3. Follow the first brain build. It can take a while, often 10 minutes or more. I'll keep you posted and share what Onbox learned.
 >
-> Shall I go ahead?
+> Which support address should I connect?
 
 Wait for the answer before you act.
 
@@ -88,8 +90,8 @@ For every point, guess first, then ask well. Find out from everything you can re
 
 Read what is at hand, before the introduction:
 
-- **Local files, when your host can read them.** If the current folder is the product's repository (a README, package metadata or site code), read the README, the docs, the site config, a support or contact email in the code, and whether the product is a website, a mobile app or both. If it does not look like one, ask once, in the introduction's message before the plan: "Is your product's code on this computer? Give me the folder and I'll read its docs. Or say skip." With a path, read from there, without changing folder or restarting.
-- **No local files** (Claude Desktop, claude.ai, or a folder that is not the product's): never assume code access and never ask for a folder. Use what you can reach instead: the company's website (its help, FAQ and pricing pages, when your host can fetch), and the person's connected sources, such as a help center, Notion or Google Drive. When the website is not in `get_account_status` or in what you read, propose the one the email domain suggests and ask in the introduction's message, before the plan.
+- **Local files, when your host can read them.** If the current folder is the product's repository, look for the README, docs and support address. Ask where the code lives only if you have signs the company makes software and its repository is missing. Given a path, read from there without changing folder or restarting.
+- **Other sources.** Look for the company's public help, FAQ or policy pages and connected sources such as Notion or Google Drive. If you still need a source, ask where customers find answers or where the team keeps its docs. Use what you found to offer a likely source, such as the site the email domain suggests.
 - **Where customers reach them,** from the site and the code: the support address, WhatsApp links or numbers (`wa.me`), social profile links (`instagram.com`, `x.com`, `tiktok.com`), a helpdesk widget or SDK (Intercom, Zendesk, HubSpot), App Store and Google Play listings, a Slack community link.
 - **The mail provider** of the support address's domain, from its MX records (such as `dig +short MX acme.com`) when you can run a command: Google, Microsoft or another. When you cannot, propose Google for a Gmail or Workspace address you recognise, else ask with the address.
 - **The signed-in member,** from `list_members` (in a new organisation, the only member).
@@ -97,11 +99,11 @@ Read what is at hand, before the introduction:
 
 The defaults:
 
-1. **Channels: what you found.** Put the channels you found in the plan as the default, one line each, for example "Connect support@acme.com (you approve in Google)." After they agree to the plan and before you connect the first inbox, ask once: "Do your customers also reach you anywhere else, such as another mailbox, WhatsApp, Instagram or your website chat? The more past conversations Onbox can read, the more it can learn. I can connect them now or later." If they say "just this one", move on. When you found none, put "Connect where customers reach you" in the plan and ask "Where do customers reach you today?" instead. Offer a few examples like a mailbox, a helpdesk, WhatsApp or app store reviews. Ask only for details a channel needs that you could not find, such as the Intercom region, the Zendesk subdomain or the App Store Connect key's Issuer ID and Key ID. The .p8 goes on Onbox's page.
+1. **Channels: start with the main mailbox.** Put the support address and provider you found in the plan. Ask for what you still need to connect it. If the team has no support mailbox, start with its main support channel. Once that connection is confirmed, ask once what other channels customers use and which to connect now. Ask only for details a channel needs that you could not find, such as the Intercom region, the Zendesk subdomain or the App Store Connect key's Issuer ID and Key ID. The .p8 goes on Onbox's page.
 2. **Escalations: the person who connects the inbox.** A new inbox gives the conversations Onbox escalates to the member who connected it, so nothing needs asking. Everything starts in review: Onbox drafts and the person sends, so nothing goes out without them and there is nothing more to configure now. If they ask to "escalate everything", say just that: escalation is about what Onbox would otherwise do or send on its own, and in review nothing is sent without them.
-3. **Teammates: ask once, with a short reason.** "Teammates can review Onbox's drafts and take conversations, which spreads the work, and every plan includes unlimited seats. Anyone to invite now?" Default: just them for now. If they say no, do not ask again.
+3. **Teammates: ask once after the channel question is settled.** Find out whether they want to invite anyone to review drafts and take conversations. Every plan includes unlimited seats. Default: just them for now.
 
-Ask the remaining questions right after the yes to the plan, before the first step, one per message. Finish the channel list and confirm any missing connection details, then ask about teammates. A question that comes up during a step, such as where the docs live, does not replace them. If the person does not know an answer, take the default and say you did.
+Before the first connection, ask only about the docs and the connection itself. Once connected, use the import and build updates to ask about other channels, teammates and any remaining optional details. End each update with one question and resume checking progress after the person answers. If they do not know an answer, take the default and say you did.
 
 ## 3. The steps, in order
 
@@ -109,22 +111,22 @@ Ask the remaining questions right after the yes to the plan, before the first st
 | ---- | -------------------------------------------------------------------------------- | ------------------------------------ |
 | 3a   | `update_organisation`                                                            | automatic                            |
 | 3b   | `write_brain_files` (give the brain build your docs, see section 5)              | automatic                            |
-| 3c   | `add_inbox` for each channel agreed in section 2                                 | browser: the person consents         |
-| 3d   | `invite_members`, only if the person wants teammates                             | automatic: each person gets an email |
-| 3e   | only if the plan item is not `done`: the trial (section 6)                       | browser: the person starts the trial |
+| 3c   | `add_inbox` for the main mailbox or primary channel (section 2)                  | browser: the person consents         |
+| 3d   | only if the plan item is not `done`: the trial (section 6)                       | browser: the person starts the trial |
+| 3e   | during the import and build, `add_inbox` and `invite_members` as agreed          | browser consent or email invitation  |
 | 3f   | follow the brain build (section 7)                                               | automatic, with progress updates     |
 | 3g   | sum up what Onbox learned, find its first reply, and settle requests (section 8) | automatic, with the person           |
 | 3h   | `get_account_status`                                                             | automatic                            |
-| 3i   | find one evidence-based next step (section 9)                                    | automatic, with the person           |
+| 3i   | check for an evidence-based next step (section 9)                                | automatic, with the person           |
 
-Use the table to choose what to do. Skip a step whose checklist item is `done`. For 3c, check each agreed channel because one connection can mark the inbox item `done` while others are still pending.
+Use the table to choose what to do. Skip a step whose checklist item is `done`. Check each agreed channel because one connection can mark the inbox item `done` while others are still pending.
 
-- **3a.** Only when the company's website or name is missing or wrong.
-- **3c.** Connect every channel the person agreed to connect now before saying setup can move on. The first build can start while you are connecting the others. For a mailbox, call `add_inbox` with `type: "google"` for Gmail or Google Workspace, or `type: "microsoft"` for Outlook or Microsoft 365. The optional `name` is its display label. Set `shared: false` only for a private inbox. The person selects the mailbox at sign-in. A mailbox or account returns a link, a browser step (section 4). Give the link and stop. Continue once the person says it is done and `get_account_status` confirms the connection. Intercom, Zendesk, HubSpot and Google Play first need a second `add_inbox` call. Read `next` for how to make it. If the result has `choices`, ask the person which account, address or group to connect. For Google Play, ask for the link of the app's Google Play page or its app id and pass it in `packageName`. App Store opens a page where the person enters the secret. The inbox appears in `list_inboxes` once they are done. For X, read the cost in `next` and explain it in one sentence with the link. If the channel is unavailable, explain that in your own words and continue with the other channels. Never retry it.
-- **3d.** Invite the teammates the person named. If `emailSent` is `false`, tell the person that the invitation was created but the email did not go out. Explain the reason in plain words if `emailError` gives one, and give them the `invitationUrl` to pass on or call `invite_members` again for that address to resend it.
-- **3e.** A new account starts its trial at sign-in, so the plan item is usually `done` already: skip the step and say nothing about billing. It is `missing` only for an account created before, or one whose sign-in skipped it; then the trial also starts the first brain build, so do 3b first.
+- **3a.** When the person tells you the company's name, save the full name with `update_organisation` before moving on with setup. Save it even if it matches the current name or there is no website. This keeps the name they chose if Onbox later reads their website. If they have not stated a name, use a name you found only when the saved name is missing or wrong. Update the website when you have its correct address and the saved website is missing or wrong.
+- **3c.** Connect the main mailbox first so Onbox can start importing its history. For a mailbox, call `add_inbox` with `type: "google"` for Gmail or Google Workspace, or `type: "microsoft"` for Outlook or Microsoft 365. The optional `name` is its display label. Set `shared: false` only for a private inbox. The person selects the mailbox at sign-in. A mailbox or account returns a link, a browser step (section 4). Give the link and stop. Continue once the person says it is done and `get_account_status` confirms the connection. Intercom, Zendesk, HubSpot and Google Play first need a second `add_inbox` call. Read `next` for how to make it. If the result has `choices`, ask the person which account, address or group to connect. For Google Play, ask for the link of the app's Google Play page or its app id and pass it in `packageName`. App Store opens a page where the person enters the secret. The inbox appears in `list_inboxes` once they are done. For X, read the cost in `next` and explain it in one sentence with the link. If the channel is unavailable, explain that in your own words and continue with the other channels. Never retry it.
+- **3d.** A new account starts its trial at sign-in, so the plan item is usually `done` already: skip the step and say nothing about billing. It is `missing` only for an account created before, or one whose sign-in skipped it; then the trial also starts the first brain build, so do 3b first.
+- **3e.** After confirming the connection, use the next import or build update to find out where else customers reach them (section 2). Connect the other channels the person wants now as in 3c and invite the teammates they named. If `emailSent` is `false`, tell the person that the invitation was created but the email did not go out. Explain the reason in plain words if `emailError` gives one, and give them the `invitationUrl` to pass on or call `invite_members` again for that address to resend it.
 - **3h.** Check that every mandatory item is `done`. If something is still pending, explain what remains and give the link where they can act. Confirm setup is complete once you have shared what Onbox learned (section 8).
-- **3i.** End with one proposal or question based on what Onbox was missing (section 9).
+- **3i.** If Onbox was missing something, end with one proposal or question (section 9).
 
 ## 4. Browser steps and waiting
 
@@ -139,7 +141,7 @@ A browser step is one only the person can do: provider consent, a tool sign-in, 
 
 Some calls ask the person to confirm in your host before they run: adding an inbox, approving an action. A host that cannot ask, such as a non-interactive session, refuses them, with an error such as "requires permission" or "requires user interaction". That is the host, not the person or Onbox: do not retry, and do not say the person blocked it. Give the person that step's `webUrl` (the checklist item's, or for an action its conversation's) to do it in the browser, carry on with the next step, and check as above when they say it is done.
 
-**Waiting.** Never ask the person to type "check" for you. Start a wait only in a turn after the link message has gone out. Between two checks, wait in the background: a host that runs commands can run one that sleeps for a minute or two (in Claude Code, a background command such as `sleep 120`, which wakes you when it ends), then call the tool again when it ends; a host that waits between calls on its own just waits. Only a host with no way to wait asks the person to say when to check again.
+**Waiting.** Never ask the person to type "check" for you. When you have an optional question to ask during the import or build, let the wait for their answer take the place of a background wait. Otherwise, start a wait only in a turn after the link message has gone out. Between two checks, wait in the background: a host that runs commands can run one that sleeps for a minute or two (in Claude Code, a background command such as `sleep 120`, which wakes you when it ends), then call the tool again when it ends; a host that waits between calls on its own just waits. Only a host with no way to wait asks the person to say when to check again.
 
 **The polling rule.** While anything runs (an import, the brain build), report progress every few minutes in one line. Stop polling after an hour. Tell the person where it stands, give the brain item's `webUrl` (or the page for the step), and say they can ask you to check again later. Never poll silently for longer than a few minutes.
 
@@ -154,7 +156,7 @@ Write with `write_brain_files`, `scope: "org"`, all entries in one call, at `mem
 ```markdown
 ---
 name: export-to-csv
-description: How do I export my data to CSV?
+description: Getting data out of the app as a spreadsheet, for a report, a backup or another tool. Covers exporting reports and contacts to CSV, where the export is, and how the file arrives.
 memory_type: kb
 kind: how-to
 status: current
@@ -176,13 +178,15 @@ A customer asks how to get their data out as a spreadsheet.
 Customers export from Reports, then Export, then CSV; the file arrives by email within a few minutes.
 ```
 
-The rules for each entry. The commit check refuses most breaks of them, but not a missing source, so check that one yourself:
+The rules for each entry. The brain refuses a write with a wrong `kind`, `status` or `log` line. Nothing checks the description, the sources or the body, so check those yourself:
 
-- `description` names the customer question the entry answers, as a customer would ask it: "Can I get a refund, and how?", not "Refund eligibility.".
-- `kind` is one of `bug`, `issue`, `limitation`, `how-to`, `procedure`, `policy`. `status` is `current` for everything except a `bug` or `issue`, which is `open` until fixed.
-- `sources:` is never empty: list a `citations:` entry a reader can follow on its own. A link into code pins a commit sha, never a branch: build it from the owner, the repository, the sha (`git rev-parse HEAD`) and the path. A branch link such as `/blob/main/` is refused. A public page URL is fine as it is.
-- `log:` starts with one `created` line: a real date, a one-word lowercase `source` (`git` for the repository, `kb` for a published help page, `team` for something the person told you), and a `ref` (the short sha, or the page's path).
-- The body has `# Title`, `## When this applies` (one sentence) and `## Answer` (opens with the outcome). Only `###` headings below that, and only inside `## Answer`.
+- `description` is one line, about 300 characters: first the situations the entry covers, in the customer's words, then a few concrete examples. Onbox picks an entry from its description, so a situation the description leaves out is one it never opens the entry for. When you widen what an entry covers, widen its description.
+- `kind` is one of `bug`, `issue`, `limitation`, `how-to`, `procedure`, `policy`. A `bug` is something wrong a release can fix; an `issue` is a problem no release can settle.
+- `status` is exactly one of: `open` or `fixed in <version>` / `fixed on <YYYY-MM-DD>` for a `bug` or an `issue`; `current` or `shipped in <version>` / `shipped on <YYYY-MM-DD>` for every other kind. Use `in` with a real version and `on` with a real date; when you cannot name either, keep `open` or `current`.
+- `sources:` is never empty: list a `citations:` entry a reader can follow on its own. A link into code pins a commit sha, never a branch such as `/blob/main/`: build it from the owner, the repository, the sha (`git rev-parse HEAD`) and the path. A web page is its URL followed by ` (read <YYYY-MM-DD>)`.
+- `log:` starts with one `created` line: a real date, a one-word lowercase `source` (`git` for the repository, `kb` for a published help page, `team` for something the person told you), and a `ref` (the short sha, or the page's path). Every later change appends one line, with `event` `confirmed`, `status`, `fact` or `flag`; never rewrite earlier lines.
+- `related:` is optional: the bare names of neighbouring entries that exist. Never cite another brain file under `sources:`.
+- The body has `# Title`, `## When this applies` (one sentence) and `## Answer` (opens with the outcome and its condition). Only `###` headings below that, and only inside `## Answer`. An entry a person wrote in another shape keeps it.
 
 Each entry is a new file. To change a file that already exists, read it with `read_brain_files` and pass its `version` as `expectedVersion` (see section 8).
 
@@ -217,11 +221,13 @@ Once the brain item is `done`, `brain.building` is false, and no source is still
 
 Use `brain.sources` from section 7 for the name and counts of each connected source. List both the team and personal brain with `list_brain_files` (`scope: "org"` and `scope: "user"`). Use the contribution titles to pick one representative skill or memory per source and read its contents with `read_brain_files`. Pick something that tells you how Onbox would handle a real customer question. Keep entries you wrote from the person's docs separate from the source's contributions.
 
-Put the summary under **What Onbox learned**. For each source, write one short bullet with two sentences: what Onbox saved from the named source, and one concrete action or answer it learned from the file you read. For example: "From support@example.com, Onbox saved 1 skill and 3 memories. It learned that customers can restore a purchase from their account settings." Stop after that example and move to the next source. The titles help you find the example. Follow-up gaps belong in the closing proposal.
+Before sending the learning summary, check `list_my_inbox` for the first customer reply Onbox prepared. Look for a draft ready to send or a reply waiting for send approval. If one is ready, include its `webUrl` in the same update, on its own line as `[Review Onbox's first reply](<webUrl>)`, and say the person can review or edit it.
+
+Under **What Onbox learned**, use exactly one two-sentence bullet per source. Name the source and what Onbox saved in the first sentence. Give one concrete example of what it learned in the second, in your own words. For example, "From support@example.com, Onbox saved 1 skill and 3 memories. It learned that customers can restore a purchase from their account settings." Use the titles to find the example and leave them out of the summary. After the last source, move to the first reply. Save any follow-up gap for section 9.
 
 For a source that finished with nothing saved, failed, or is still waiting, use its bullet to say where it stands in plain words. Use `brain.nothingSavedReason` when it explains what happened to that source. If a build with past conversations saved nothing and the reason is unclear, look for a build request as described below and explain any confirmed blocker.
 
-Then check `list_my_inbox` for the first customer reply Onbox prepared, whether a draft ready to send or a reply waiting for send approval. If none is ready, check again in the background about every minute for up to about 10 minutes, following section 4's progress guidance. As soon as one is ready, give that conversation's `webUrl` on its own line as `[Review Onbox's first reply](<webUrl>)`. Say the person can review it, edit it or tell Onbox what to change. If the wait ends with no reply, say a reply is not ready yet and continue.
+If no reply is ready, check again in the background about every minute for up to about 10 minutes, following section 4's progress guidance. Give the link as soon as a reply is ready. While `get_account_status` shows `firstReplies.state` is `inProgress`, wait for preparation to finish and check `list_my_inbox` again before concluding that no reply is ready.
 
 Use `list_my_inbox` to find Onbox's requests assigned to the person. Reuse the results you already have. Use the subject and `latestComment` preview when they already tell you what Onbox needs decided. For requests that need more context, pass their conversation IDs in one `get_conversations` call, then use `get_comments` for any comments whose previews leave out needed details.
 
@@ -235,15 +241,66 @@ The build may have written any of these files. Read each one with `read_brain_fi
 
 Write the changes in one `write_brain_files` call. If the person corrects a fact, fix the file that holds it. Once the setup has completed (`onboardingCompletedAt` is set, usually as the build finishes), a change to the organisation brain is an Onbox improvement, and the result's `message` says whether it is live or waiting. One the person stated themselves, written with `statedByPerson: true`, is live at once for an admin: say what is saved and live. One you composed from your own reading, written without it, waits: give its `webUrl` in one line, say the change applies once they accept it there, and accept it with `accept_brain_proposals` only when they ask you to. Then check the checklist again with `get_account_status` (step 3h). That ends the setup.
 
-## 9. After setup: one next step
+## 9. After setup: at most one next step
 
-Once setup is done (step 3h), bring the person the one step that would help most with what Onbox has not learned, leaves out of a reply or passes to a person. Do this whether or not you found a prepared reply. Read [references/next-step.md](references/next-step.md) first and follow it, using what you already learned from the connected sources, the brain, the requests, and the repository or site.
+Once setup is done (step 3h), use the questions below before deciding whether there is a next step. If there is no gap, end with the learning summary and the first reply update. If there is a gap, bring one step whether or not you found a prepared reply.
 
-Pick one gap, preferably one you can resolve from what you read. Decide what the person's answer needs to settle before you write the closing paragraph. If you have a verified answer, state it with any conditions that change it, then ask for permission to add it to what Onbox knows. If you still need the person to decide what is true, state the evidence and ask which answer to use. Wait for that decision before proposing a change.
+Pick one gap, preferably one you can resolve from what you read. If past replies disagree, check the current implementation or policy before you ask the person to decide. If you have a verified answer, check for conditions or exceptions in the source, state the answer with those conditions, then ask for permission to add it to what Onbox knows. If you still need the person to decide what is true, state the evidence and ask which answer to use. Wait for that decision before proposing a change.
 
 Keep that paragraph to two or three sentences. Omit other gaps and offers of later work. End the message at the one question. Keep the whole update in plain language. Refer to sources by familiar names such as the changelog and leave out tool names, field names and file paths. Leave out optional setup items unless the person asks about one. Everything starts in review, so keep sending without review out of setup proposals.
 
 Everything after setup (the inbox, drafts, approvals, rules, corrections, a website chat, tools) is in the `working-with-onbox` skill: load it when the person says yes to that step or asks for any of it.
+
+## The next step: start from what Onbox was missing
+
+Onbox answers a conversation when it holds what the answer needs, or can reach the place that holds it. So the next step for this company comes from where Onbox fell short, never from what it could do. Read that first:
+
+- the first build's source results in `get_account_status`: what each source taught Onbox, and what it could not learn;
+- its requests and escalations in `list_my_inbox`, each with the comment where Onbox says why;
+- the lines its knowledge marks as not known (`list_brain_files`, `read_brain_files`).
+
+At the end of setup, if every source taught Onbox what it needed, no request or escalation is waiting on the person, and Onbox marks nothing as not known, stop after what Onbox learned and the link to its first prepared reply. Otherwise, ask yourself the four questions below.
+
+### 1. What was missing each time?
+
+One of three things:
+
+- **How the product or service works.** It changes slowly and is written somewhere: for software, the repository, the docs, the changelog; for a shop, the catalogue and the returns policy; for a service, the offers, the price list, the contract terms. Onbox takes it as knowledge written into its brain, or from a source it is connected to.
+- **Where this customer's case stands.** It changes every day: an order, a subscription, an account, a booking, an open ticket. Onbox takes it only from a connected tool, reading at first: `update_integration` sets what it may change. Never write it into the brain.
+- **A decision or an exception.** It is in someone's head, a chat or a habit. Onbox takes it from the person's answer, recorded in its brain where the point belongs.
+
+### 2. Where does whoever answers today look for it, and do you already have that place?
+
+The repository you are in, your memory, a tool you are connected to, a page you can read.
+
+- You have it: propose giving it to Onbox, and name what it unlocks. "Onbox left the notice period out of 9 of your last 40 replies, and your terms page states it. Shall I add it to what Onbox knows?"
+- You do not: ask the person one question, your best guess first.
+
+### 3. What does the person do elsewhere after answering?
+
+Propose an action only for a step someone already takes today, never one you guess from the kind of business, not even as an example.
+
+- **Find its trace:** replies that say what was done ("I've extended your trial", "I've passed this to the workshop"; `search_messages`), escalations where Onbox says what it could not do, what the person told you.
+- **Check the place:** call `list_integrations` before you say Onbox can or cannot do the step, even when you think you know. It lists the tools Onbox connects; the company's own system needs an MCP server, an OpenAPI document or a PostgreSQL database; a step inside Onbox, such as a tag or giving the conversation to a named person, needs no tool.
+- **Propose it** with the evidence, what Onbox would do and what still waits for the person: "In 7 of your last 50 replies you said you had extended the trial. Onbox can extend it through your admin API and tell the customer, asking you before each one. Want that?"
+- **No trace:** no proposal, and no examples of what Onbox could do. At most one open question, with nothing after it, which names no tool and no step the person might take: "After a cancellation, do you do anything outside the reply?"
+- **A place Onbox cannot reach:** say so in a sentence and promise nothing.
+
+### 4. Does Onbox start on what the person wants handled, and only that?
+
+`list_inboxes` says which new conversations Onbox takes on each inbox (all, those a trigger gives it, none) and whether its replies wait for review. The `triggers/` files of the organisation's brain say which kinds a trigger gives it. The `agent_triggers` item of `get_account_status` names an inbox where it takes none.
+
+Compare with what the person said they want handled. A kind Onbox never gets, or one it works on that they keep for themselves, is fixed with one trigger. Sending on its own stays the person's call: never propose it here.
+
+### One step
+
+At the end of setup, bring at most one proposal or one question. When you bring a step, choose the one that touches the most conversations, an inbox where Onbox takes nothing first. Say it in two or three sentences, with the evidence, and end your turn.
+
+- Never list what Onbox can do or the tools it can connect. A numbered list of things Onbox could do is a list, even when it ends on one question.
+- Never propose from the kind of business alone.
+- Never several steps at once.
+
+On yes, do it, as the `working-with-onbox` skill says for knowledge, tools and triggers, and say what changed. Bring the next step when they ask.
 
 ## Things to avoid
 
@@ -254,3 +311,62 @@ Everything after setup (the inbox, drafts, approvals, rules, corrections, a webs
 - Never state why something happened unless a tool result says so: when nothing says why, say you do not know, and look where the skill says (for a build, `list_my_inbox`). Never describe a document, page or price you did not read.
 - Never ask the person to run a command or check something a tool can check for you.
 - Never state a price, and never offer to start a plan, add credit or turn on automatic refill yourself: give the billing page (section 6).
+
+## Onbox key concepts
+
+Use these words with the person, the same way every time.
+
+### The people around a conversation
+
+- **The Onbox agent**: the organisation's agent, called Onbox unless an admin renamed it. It answers customers. The emails it sends, and its drafts a teammate sends unchanged, are signed with its name and "AI assistant" in the customer's language; this cannot be turned off.
+- **The customer**: the outside person on the conversation, such as the sender of an email or a website visitor. Say "customer", not "sender" or "contact".
+- **A teammate**: a member of the organisation.
+- **The inbox**: where conversations arrive. A **shared inbox** is the team's (the support inbox); a **private inbox** is one person's mailbox.
+
+### The brain
+
+The brain is everything the Onbox agent knows and follows, kept as files in a versioned repository. There are two scopes:
+
+- **org**: the organisation's brain, shared by everyone. It wins when the two disagree on the same point.
+- **user**: one member's own preferences, applied where the org brain is silent.
+
+What it holds:
+
+| Thing                | Where                       | What it is                                                                                      |
+| -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| Context map          | `AGENTS.md`                 | Who the company is, its conventions, its sources. The `# Team` section lists members and roles. |
+| Skills               | `skills/<slug>/SKILL.md`    | Procedures the Onbox agent follows, for example how to handle a refund request.                 |
+| Memories             | `memory/<type>_<slug>.md`   | Facts and corrections: feedback, a customer's case, a person or company, how a tool is reached. |
+| Knowledge entries    | `memory/kb_<slug>.md`       | Sourced answers the company gives customers: features, limits, policies, prices.                |
+| Triggers             | `triggers/<slug>.md`        | What starts a run: a new message on an inbox, or a schedule.                                    |
+| Tool policy          | `policies/tools.md`         | The tool calls the Onbox agent may make alone, and the ones that wait for a person.             |
+| Communication policy | `policies/communication.md` | What a message to a customer must never do.                                                     |
+
+The difference in one line each: a **skill** is how to do something, a **memory** is something that is true or was learned, and a **policy** is a rule about what is allowed.
+
+The brain build reads the inbox history and writes skills and memories. Once the setup is complete, a change to the org brain is an **Onbox improvement** (a brain proposal): one an admin stated themselves applies at once, and any other waits for an admin to accept or decline it.
+
+### Pending actions
+
+A pending action is a call the Onbox agent wanted to make (send a reply, issue a refund, create a ticket) that waits for a person. Each one carries a reason; `reasonInWords` says it in plain words:
+
+| Reason             | Meaning                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| `ask`              | This tool is set to ask before it runs.                        |
+| `auto_forbidden`   | A rule of the organisation forbids this call without a person. |
+| `auto_not_covered` | No rule of the organisation covers this call, so it waits.     |
+| `auto_unavailable` | The check that judges calls could not decide, so it waits.     |
+| none               | The Onbox agent proposed it for approval on its own.           |
+
+A person approves, changes or discards it. A failed one can be approved again to retry.
+
+### Asking, escalating, my inbox
+
+- **Asking**: the Onbox agent asks a teammate for an answer or an approval and keeps the conversation.
+- **Escalating**: the Onbox agent gives the conversation to a person and stops working on it. The person named in the brain comes first, then the inbox's fallback.
+- **Assigning**: a conversation has one assignee, the Onbox agent, a person, or nobody. Your agent assigns a person or nobody with `update_conversations`.
+- **Delegating**: to have the Onbox agent handle conversations, delegate them with `delegate_conversations`, with an instruction or none. It is what a person does in the app by mentioning Onbox, and the outcome comes back in My inbox. It counts toward the plan, because Onbox works on it in a run; approving, editing or discarding what Onbox proposed does not.
+- **My inbox**: the conversations that need this person, each with why it is there: a draft to send, an action to approve, an escalation, a request, a customer reply, something the Onbox agent has not handled, a mention by a teammate.
+- **A comment**: an internal note on a conversation. It never reaches the customer.
+
+Say "escalate" only for giving the conversation to a person. Asking a teammate is "asking", not escalating.
